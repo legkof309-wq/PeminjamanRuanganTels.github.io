@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinjam Ruangan Tels (PRT)</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- HTML2PDF Library untuk Cetak PDF Bukti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-logo">
+        <!-- Script Logo Sekolah Ukuran 1:1 (SVG Vector) -->
+        <div class="logo-box-1to1" id="schoolLogoContainer">
+          <svg viewBox="0 0 100 100" class="school-logo-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="22" fill="#D32F2F"/>
+            <circle cx="50" cy="50" r="40" fill="#FFFFFF"/>
+            <path d="M50 20 L75 38 L75 72 L50 85 L25 72 L25 38 Z" fill="#D32F2F"/>
+            <text x="50" y="57" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">TELS</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PRT TELS</h1>
+          <span>Pinjam Ruangan Telesandi</span>
+        </div>
+      </div>
+
+      <div class="nav-action-area">
+        <button class="btn btn-outline animate-btn" id="btnShowLogin">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk / Login
+        </button>
+        <button class="btn-admin-login animate-btn" id="btnShowAdminLogin" title="Login khusus admin">
+          <i class="fa-solid fa-shield-halved"></i> Admin
+        </button>
+        <div class="user-badge hidden" id="userBadge">
+          <i class="fa-solid fa-circle-user"></i>
+          <span id="navUserName">User</span>
+          <span class="role-pill" id="navUserRole">Klien</span>
+          <button class="btn-icon animate-btn" id="btnLogout" title="Keluar">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-wrapper">
+
+    <!-- ================= VIEW 1: MENU LOGIN DENGAN ANIMASI MASUK ================= -->
+    <section id="loginSection" class="card login-card animate-login-view active-view">
+      <div class="card-header center">
+        <!-- Script Foto Logo Sekolah Ukuran 1:1 di Menu Login -->
+        <div class="logo-box-1to1 large">
+          <svg viewBox="0 0 100 100" class="school-logo-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="22" fill="#D32F2F"/>
+            <circle cx="50" cy="50" r="40" fill="#FFFFFF"/>
+            <path d="M50 20 L75 38 L75 72 L50 85 L25 72 L25 38 Z" fill="#D32F2F"/>
+            <text x="50" y="57" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">TELS</text>
+          </svg>
+        </div>
+        <h2>Login Akun Klien</h2>
+        <p>Masuk untuk mengajukan peminjaman ruangan</p>
+      </div>
+
+      <form id="loginForm" class="form-grid">
+        <input type="hidden" id="loginRole" value="klien">
+        
+        <div class="input-group full-width">
+          <label for="username"><i class="fa-solid fa-user-tag"></i> Nama Akun / Username</label>
+          <input type="text" id="username" placeholder="Masukkan username klien..." required autocomplete="off">
+        </div>
+
+        <div class="input-group full-width">
+          <label for="password"><i class="fa-solid fa-lock"></i> Kata Sandi / Password</label>
+          <input type="password" id="password" placeholder="Masukkan password klien..." required>
+        </div>
+
+        <div class="login-alert hidden" id="loginError">
+          <i class="fa-solid fa-circle-exclamation"></i> Username atau Password salah!
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block animate-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk sebagai Klien
+        </button>
+      </form>
+    </section>
+
+    <section id="adminLoginSection" class="card login-card animate-login-view hidden">
+      <button type="button" class="login-switch-btn animate-btn" id="btnSwitchToKlien">
+        <i class="fa-solid fa-user"></i> Login sebagai Klien
+      </button>
+      <div class="card-header center">
+        <div class="logo-box-1to1 large">
+          <svg viewBox="0 0 100 100" class="school-logo-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="22" fill="#D32F2F"/>
+            <circle cx="50" cy="50" r="40" fill="#FFFFFF"/>
+            <path d="M50 20 L75 38 L75 72 L50 85 L25 72 L25 38 Z" fill="#D32F2F"/>
+            <text x="50" y="57" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">TELS</text>
+          </svg>
+        </div>
+        <h2>Login Khusus Admin</h2>
+        <p>Masuk untuk mengelola peminjaman ruangan</p>
+      </div>
+
+      <form id="adminLoginForm" class="form-grid">
+        <div class="input-group full-width">
+          <label for="adminUsername"><i class="fa-solid fa-shield-halved"></i> Username Admin</label>
+          <input type="text" id="adminUsername" placeholder="Masukkan username admin..." required autocomplete="off">
+        </div>
+
+        <div class="input-group full-width">
+          <label for="adminPassword"><i class="fa-solid fa-lock"></i> Password Admin</label>
+          <input type="password" id="adminPassword" placeholder="Masukkan password admin..." required>
+        </div>
+
+        <div class="login-alert hidden" id="adminLoginError">
+          <i class="fa-solid fa-circle-exclamation"></i> Username atau Password admin salah!
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block animate-btn">
+          <i class="fa-solid fa-shield-halved"></i> Masuk sebagai Admin
+        </button>
+      </form>
+    </section>
+
+    <!-- ================= VIEW 2: HALAMAN KLIEN ================= -->
+    <section id="klienSection" class="card hidden">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-pen-to-square"></i> Formulir Permohonan Peminjaman Ruangan</h2>
+        <p>Isi data permohonan ruangan Anda untuk segera diproses Pemilik Kunci.</p>
+      </div>
+
+      <form id="formPeminjaman" class="form-grid">
+        <div class="input-group">
+          <label for="namaPeminjam"><i class="fa-solid fa-user-pen"></i> Nama Peminjam</label>
+          <input type="text" id="namaPeminjam" placeholder="Nama lengkap Anda..." required>
+        </div>
+
+        <div class="input-group">
+          <label for="identitasPeminjam"><i class="fa-solid fa-id-card"></i> Identitas</label>
+          <select id="identitasPeminjam" required>
+            <option value="" disabled selected>-- Pilih Identitas --</option>
+            <option value="Guru">Guru</option>
+            <option value="Staff">Staff</option>
+            <option value="Guru">Guru (Alternatif)</option>
+          </select>
+        </div>
+
+        <div class="input-group full-width">
+          <label for="ruanganPinjam"><i class="fa-solid fa-door-open"></i> Ruangan Yang Ingin Dipinjam</label>
+          <input type="text" id="ruanganPinjam" list="daftarRuangan" placeholder="Ketik nama atau nomor ruangan..." autocomplete="off" required>
+          <datalist id="daftarRuangan">
+            <option value="Lab Komputer RPL 1"></option>
+            <option value="Lab Komputer RPL 2"></option>
+            <option value="Ruang Rapat Guru"></option>
+            <option value="Aula Utama Telesandi"></option>
+            <option value="Lab Networking & TKJ"></option>
+            <option value="Ruang 1"></option>
+            <option value="Ruang 2"></option>
+            <option value="Ruang 3"></option>
+            <option value="Ruang 4"></option>
+            <option value="Ruang 5"></option>
+            <option value="Ruang 6"></option>
+            <option value="Ruang 7"></option>
+            <option value="Ruang 8"></option>
+            <option value="Ruang 9"></option>
+            <option value="Ruang 10"></option>
+            <option value="Ruang 11"></option>
+            <option value="Ruang 12"></option>
+            <option value="Ruang 13"></option>
+            <option value="Ruang 14"></option>
+            <option value="Ruang 15"></option>
+            <option value="Ruang 16"></option>
+            <option value="Ruang 17"></option>
+            <option value="Ruang 18"></option>
+            <option value="Ruang 19"></option>
+            <option value="Ruang 20"></option>
+            <option value="Ruang 21"></option>
+            <option value="Ruang 22"></option>
+            <option value="Ruang 23"></option>
+            <option value="Ruang 24"></option>
+            <option value="Ruang 25"></option>
+            <option value="Ruang 26"></option>
+            <option value="Ruang 27"></option>
+            <option value="Ruang 28"></option>
+            <option value="Ruang 29"></option>
+            <option value="Ruang 30"></option>
+            <option value="Ruang 31"></option>
+          </datalist>
+        </div>
+
+        <div class="input-group full-width">
+          <label for="alasanPinjam"><i class="fa-solid fa-comment-dots"></i> Alasan Peminjaman Ruangan</label>
+          <select id="alasanPinjam" required>
+            <option value="" disabled selected>-- Pilih Alasan Peminjaman --</option>
+            <option value="Saya ingin mengadakan kegiatan ekskul">Saya ingin mengadakan kegiatan ekskul</option>
+            <option value="Saya ingin mengadakan rapat guru">Saya ingin mengadakan rapat guru</option>
+            <option value="Saya ingin mengadakan bimbingan belajar">Saya ingin mengadakan bimbingan belajar</option>
+            <option value="Saya ingin mengadakan rapat OSIS">Saya ingin mengadakan rapat OSIS</option>
+            <option value="Saya ingin mengadakan classmeeting">Saya ingin mengadakan classmeeting</option>
+            <option value="Saya ingin mengadakan tempat pemungutan suara">Saya ingin mengadakan tempat pemungutan suara</option>
+            <option value="LAINNYA">Alasan lain...</option>
+          </select>
+        </div>
+
+        <div class="input-group full-width hidden" id="alasanLainGroup">
+          <label for="alasanLain"><i class="fa-solid fa-pen"></i> Tuliskan Alasan Lain</label>
+          <textarea id="alasanLain" rows="3" placeholder="Tuliskan alasan peminjaman ruangan Anda..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block animate-btn">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Permohonan Peminjaman
+        </button>
+      </form>
+
+      <div class="sub-section">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Status Pengajuan & Bukti Izin</h3>
+        <div id="klienStatusList" class="request-list-container">
+          <!-- Data dinamis via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: HALAMAN ADMIN / PEMILIK KUNCI ================= -->
+    <section id="adminSection" class="card hidden">
+      <div class="card-header flex-between">
+        <div>
+          <h2><i class="fa-solid fa-key"></i> Dashboard Pemilik Kunci Ruangan</h2>
+          <p>Kelola permohonan ruangan dan koordinasi posisi Anda.</p>
+        </div>
+        <div class="admin-profile-box">
+          <div class="position-badge">
+            <i class="fa-solid fa-location-dot"></i> Position in Tels: <strong id="adminPositionText">Gedung Utama Lt. 2</strong>
+            <button class="btn-icon animate-btn" id="btnEditPosition" title="Ubah Posisi"><i class="fa-solid fa-pen"></i></button>
+          </div>
+          <div class="admin-wa-info">
+            <i class="fa-brands fa-whatsapp"></i> WA: <span id="adminWaDisplay">-</span>
+            <button class="btn-icon animate-btn" id="btnEditWa" title="Ubah No WA"><i class="fa-solid fa-pen"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama & Identitas</th>
+              <th>Ruangan</th>
+              <th>Alasan</th>
+              <th>Status</th>
+              <th>Aksi / Respon</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <!-- Data tabel admin via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Set Setup Admin (Nama & Nomor WA Pertama Kali) -->
+  <div class="modal-backdrop hidden" id="adminSetupModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-shield"></i> Pengaturan Identitas Admin Kunci</h3>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Harap isi nama lengkap dan nomor WhatsApp Anda. Nama admin tidak dapat diubah sembarangan dan memiliki masa kunci pembatasan selama 7 hari.
+        </p>
+        <div class="input-group full-width" style="margin-bottom: 12px;">
+          <label for="setupAdminName">Nama Lengkap Admin</label>
+          <input type="text" id="setupAdminName" placeholder="Contoh: Bpk. Ahmad (Sarpras)" required>
+        </div>
+        <div class="input-group full-width">
+          <label for="setupAdminWa">Nomor WhatsApp (Format: 628xxx)</label>
+          <input type="text" id="setupAdminWa" placeholder="Contoh: 6281234567890" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block animate-btn" id="btnSaveAdminSetup">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan & Masuk Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Penolakan Admin -->
+  <div class="modal-backdrop hidden" id="rejectModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-triangle-exclamation"></i> Tolak Peminjaman Ruangan</h3>
+        <button class="btn-close" id="btnCloseRejectModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Berikan alasan penolakan agar klien dapat menghubungi Anda via WhatsApp:</p>
+        <input type="hidden" id="rejectIdTarget">
+        <div class="input-group full-width" style="margin-top: 10px;">
+          <textarea id="rejectReasonText" rows="3" placeholder="Contoh: Ruangan sedang dipakai ujian..." required></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary animate-btn" id="btnCancelReject">Batal</button>
+        <button class="btn btn-danger animate-btn" id="btnConfirmReject">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Penolakan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RENDER TARGET BUKTI PDF ELEGAN (LOGO 1:1) ================= -->
+  <div class="pdf-offscreen-wrapper">
+    <div id="pdfProofDoc" class="pdf-paper">
+      <div class="pdf-header">
+        <div class="logo-box-1to1 pdf-logo">
+          <svg viewBox="0 0 100 100" class="school-logo-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="22" fill="#D32F2F"/>
+            <circle cx="50" cy="50" r="40" fill="#FFFFFF"/>
+            <path d="M50 20 L75 38 L75 72 L50 85 L25 72 L25 38 Z" fill="#D32F2F"/>
+            <text x="50" y="57" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">TELS</text>
+          </svg>
+        </div>
+        <div class="pdf-title-box">
+          <h2>SMK TELEKOMUNIKASI TELESANDI BEKASI</h2>
+          <h3>SURAT BUKTI IZIN PEMINJAMAN RUANGAN (PRT)</h3>
+          <p>Jl. KH. Noer Ali, Mekarsari, Tambun Selatan, Bekasi, Jawa Barat</p>
+        </div>
+      </div>
+
+      <div class="pdf-divider"></div>
+
+      <div class="pdf-stamp-approved">DISETUJUI</div>
+
+      <table class="pdf-table-details">
+        <tr>
+          <th>Kode Registrasi</th>
+          <td id="pdfCode">: -</td>
+        </tr>
+        <tr>
+          <th>Nama Peminjam</th>
+          <td id="pdfNama">: -</td>
+        </tr>
+        <tr>
+          <th>Identitas</th>
+          <td id="pdfIdentitas">: -</td>
+        </tr>
+        <tr>
+          <th>Ruangan Dipinjam</th>
+          <td id="pdfRuangan">: -</td>
+        </tr>
+        <tr>
+          <th>Alasan Peminjaman</th>
+          <td id="pdfAlasan">: -</td>
+        </tr>
+        <tr>
+          <th>Waktu Persetujuan</th>
+          <td id="pdfTanggal">: -</td>
+        </tr>
+        <tr>
+          <th>Lokasi Pengambilan Kunci</th>
+          <td id="pdfLocation">: -</td>
+        </tr>
+        <tr>
+          <th>Pemilik Kunci Penanggung Jawab</th>
+          <td id="pdfAdminName">: -</td>
+        </tr>
+      </table>
+
+      <div class="pdf-instruction-card">
+        <h4><i class="fa-solid fa-circle-info"></i> INSTRUKSI PENGAMBILAN:</h4>
+        <p>Permohonan Anda telah **DISETUJUI**. Silakan bawa dokumen bukti ini dan temui Pemilik Kunci di <strong><span id="pdfInstructionPos">Gedung Utama Lt. 2</span></strong>.</p>
+      </div>
+
+      <div class="pdf-footer-sign">
+        <div class="sign-block">
+          <p>Bekasi, <span id="pdfCurrentDate">02 November 2026</span></p>
+          <p>Pemilik Kunci / Petugas Sarpras,</p>
+          <div class="sign-space"></div>
+          <p><strong id="pdfSignName">( Admin Tels )</strong></p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="hidden">
+        <button id="tabKlien" type="button">Klien</button>
+        <button id="tabAdmin" type="button">Admin</button>
+      </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

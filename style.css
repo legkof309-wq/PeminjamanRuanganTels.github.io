@@ -1,0 +1,598 @@
+/* ==========================================================================
+   CSS TINGKAT TINGGI - TEMA MERAH PUTIH & ANIMASI LOGIN
+   ========================================================================== */
+:root {
+  --primary-red: #D32F2F;        
+  --primary-dark: #9A0007;       
+  --primary-light: #FFEBEE;      
+  --pure-white: #FFFFFF;
+  --bg-slate: #F8F9FA;
+  
+  --text-primary: #1A1D20;
+  --text-muted: #6C757D;
+  --border-light: #E9ECEF;
+  
+  --success: #2E7D32;
+  --success-bg: #E8F5E9;
+  --danger: #C62828;
+  --danger-bg: #FFEBEE;
+
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-soft: 0 10px 30px rgba(211, 47, 47, 0.08);
+  --shadow-elevated: 0 18px 40px rgba(211, 47, 47, 0.16);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-slate);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   NAVBAR & LOGO 1:1
+   ========================================================================== */
+.navbar {
+  background: var(--pure-white);
+  border-bottom: 3px solid var(--primary-red);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Script Logo Ukuran 1:1 */
+.logo-box-1to1 {
+  width: 48px;
+  height: 48px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-box-1to1.large {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 1.2rem auto;
+}
+
+.school-logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(211, 47, 47, 0.25));
+}
+
+.brand-text h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-red);
+  line-height: 1.1;
+}
+
+.brand-text span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary-light);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  color: var(--primary-red);
+}
+
+.role-pill {
+  background: var(--primary-red);
+  color: var(--pure-white);
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BUTTONS & MICRO-ANIMATIONS (Setiap tombol dipencet)
+   ========================================================================== */
+.nav-action-area {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-admin-login {
+  position: fixed;
+  top: 92px;
+  right: 24px;
+  z-index: 150;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--primary-red);
+  border-radius: 10px;
+  background: var(--primary-red);
+  color: var(--pure-white);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.btn-admin-login:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.animate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+  user-select: none;
+}
+
+.animate-btn:active {
+  transform: scale(0.93) translateY(2px) !important;
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background: var(--primary-red);
+  color: var(--pure-white);
+  box-shadow: 0 6px 18px rgba(211, 47, 47, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 8px 24px rgba(211, 47, 47, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-red);
+  color: var(--primary-red);
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.btn-success { background: var(--success); color: var(--pure-white); }
+.btn-success:hover { background: #1B5E20; transform: translateY(-2px); }
+
+.btn-danger { background: var(--danger); color: var(--pure-white); }
+.btn-danger:hover { background: #B71C1C; transform: translateY(-2px); }
+
+.btn-secondary { background: #E0E0E0; color: var(--text-primary); }
+.btn-secondary:hover { background: #D5D5D5; }
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--primary-red);
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-icon:hover { background: rgba(211, 47, 47, 0.1); }
+.btn-block { width: 100%; }
+
+/* ==========================================================================
+   ANIMASI MENU LOGIN MASUK
+   ========================================================================== */
+@keyframes loginZoomIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-login-view {
+  animation: loginZoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   CARDS & LAYOUT
+   ========================================================================== */
+.main-wrapper {
+  max-width: 1100px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
+}
+
+.card {
+  background: var(--pure-white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(211, 47, 47, 0.08);
+}
+
+.login-card {
+  max-width: 460px;
+  margin: 2rem auto;
+}
+
+.card-header {
+  margin-bottom: 2rem;
+}
+
+.card-header.center { text-align: center; }
+.card-header h2 { font-size: 1.5rem; color: var(--primary-red); font-weight: 800; }
+.card-header p { color: var(--text-muted); font-size: 0.88rem; margin-top: 6px; }
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Tab Switcher Login */
+.tab-switcher {
+  display: flex;
+  background: var(--primary-light);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--primary-red);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab-btn.active {
+  background: var(--primary-red);
+  color: var(--pure-white);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.25);
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group.full-width { grid-column: span 2; }
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-light);
+  font-size: 0.92rem;
+  outline: none;
+  transition: var(--transition);
+  background: #FAFAFA;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  border-color: var(--primary-red);
+  background: var(--pure-white);
+  box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.12);
+}
+
+.login-alert {
+  grid-column: span 2;
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ==========================================================================
+   ADMIN BADGES & TABLES
+   ========================================================================== */
+.admin-profile-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.position-badge, .admin-wa-info {
+  background: var(--primary-light);
+  color: var(--primary-red);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table th, .custom-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.custom-table th {
+  background: var(--primary-light);
+  color: var(--primary-red);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sub-section {
+  margin-top: 2.5rem;
+  border-top: 2px dashed var(--border-light);
+  padding-top: 1.5rem;
+}
+
+.sub-section h3 { font-size: 1.1rem; color: var(--text-primary); margin-bottom: 1rem; }
+
+.request-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.status-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FAFAFA;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.status-tag.pending { background: #FFF3E0; color: #E65100; }
+.status-tag.approved { background: var(--success-bg); color: var(--success); }
+.status-tag.rejected { background: var(--danger-bg); color: var(--danger); }
+
+.wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #25D366;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+.wa-link:hover { text-decoration: underline; }
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--pure-white);
+  border-radius: var(--radius-lg);
+  width: 90%; max-width: 460px;
+  padding: 1.8rem;
+  box-shadow: var(--shadow-elevated);
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.btn-close {
+  background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);
+}
+
+.modal-footer {
+  display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.2rem;
+}
+
+/* ==========================================================================
+   SURAT BUKTI PDF STYLING (LOGO 1:1)
+   ========================================================================== */
+.pdf-offscreen-wrapper {
+  position: absolute;
+  left: -9999px; top: -9999px;
+}
+
+.pdf-paper {
+  width: 720px;
+  background: #FFFFFF;
+  padding: 40px;
+  border: 8px solid #D32F2F;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.pdf-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pdf-title-box h2 { font-size: 17px; color: #D32F2F; margin: 0; font-weight: 800; }
+.pdf-title-box h3 { font-size: 13px; color: #111; margin: 4px 0; }
+.pdf-title-box p { font-size: 10px; color: #666; }
+
+.pdf-divider {
+  border-top: 3px double #D32F2F;
+  margin: 18px 0;
+}
+
+.pdf-stamp-approved {
+  position: absolute;
+  right: 40px;
+  top: 120px;
+  border: 4px solid #2E7D32;
+  color: #2E7D32;
+  font-size: 24px;
+  font-weight: 900;
+  padding: 6px 18px;
+  transform: rotate(-8deg);
+  border-radius: 8px;
+  letter-spacing: 2px;
+  opacity: 0.85;
+}
+
+.pdf-table-details {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.pdf-table-details th, .pdf-table-details td {
+  padding: 8px 4px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.pdf-table-details th { width: 32%; color: #444; }
+
+.pdf-instruction-card {
+  background: #FFEBEE;
+  border-left: 5px solid #D32F2F;
+  padding: 12px 16px;
+  margin-top: 25px;
+  border-radius: 6px;
+  color: #B71C1C;
+}
+
+.pdf-instruction-card h4 { font-size: 12px; margin-bottom: 4px; }
+.pdf-instruction-card p { font-size: 11px; line-height: 1.4; }
+
+.pdf-footer-sign {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sign-block { text-align: center; font-size: 11px; }
+.sign-space { height: 55px; }
+
+/* Utilities */
+.hidden { display: none !important; }
+
+.login-switch-btn {
+  position: fixed;
+  top: 92px;
+  left: 12px;
+  right: auto;
+  z-index: 150;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--primary-red);
+  border-radius: 10px;
+  background: var(--pure-white);
+  color: var(--primary-red);
+  font-size: 0.78rem;
+}
+
+.login-switch-btn:hover {
+  background: var(--primary-light);
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .input-group.full-width { grid-column: span 1; }
+  .card { padding: 1.5rem; }
+  .admin-profile-box { align-items: flex-start; }
+  
+  .login-switch-btn {
+    top: 82px;
+    right: 12px;
+  }
+
+  .btn-admin-login {
+    top: 82px;
+    right: 12px;
+  }
+}
